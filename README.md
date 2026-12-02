@@ -16,11 +16,11 @@ npm run build    # outputs to dist/
 
 ## Custom domain (one-time)
 
-1. Add `public/CNAME` containing the domain (e.g. `sonops.com`).
+1. `public/CNAME` contains the domain (`sonopsus.com`).
 2. In GoDaddy DNS for the domain:
    - Delete any existing `A` records on `@` (GoDaddy "parked" records).
    - Add four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Add/replace `CNAME` on `www` → `<github-user>.github.io`
+   - Add/replace `CNAME` on `www` → `michaeljboyle.github.io`
    - **Do not touch MX/TXT records** (Google Workspace email + verification).
 3. Repo Settings → Pages: set custom domain, then tick **Enforce HTTPS** once the cert is issued.
 
