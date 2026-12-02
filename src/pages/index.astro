@@ -16,18 +16,18 @@ const proof = [
 const team = [
   {
     name: 'Chanel Fischetti, MD',
-    initials: 'CF',
+    photo: '/team/fischetti.webp',
     bio: 'Emergency physician and Assistant Professor at Harvard Medical School, and faculty in Space, Ecological, Arctic and Resource-Limited Medicine (SPEAR MED) at Massachusetts General Hospital. She is board certified in emergency medicine and point-of-care ultrasound. As a Fulbright Specialist, she trained clinicians in remote Lesotho, and she is the lead author of the SPOCUS spaceflight ultrasound curriculum.',
   },
   {
     name: 'Ariana Nelson, MD',
-    initials: 'AN',
+    photo: '/team/nelson.webp',
     bio: "Professor of Anesthesiology and Perioperative Medicine at UC Irvine, board certified in anesthesiology and pain medicine. She has 11 years of experience teaching ultrasound in academic centers and remote environments. She spent five years at NASA and now contracts with commercial spaceflight companies. She also has a master's in health professions education from Johns Hopkins and multiple UCI teaching awards, including Lecturer of the Year in 2025 and 2026.",
   },
   {
     name: 'Michael Boyle, MD',
-    initials: 'MB',
-    bio: 'Emergency physician who provides medical support for commercial spaceflight operations. His research covers imaging for medical conditions during spaceflight.',
+    photo: '/team/boyle.webp',
+    bio: "Board-certified emergency physician who provides medical support for commercial spaceflight operations. He trained in emergency medicine at UCSF, where he completed a clinical informatics specialization and built a tool for modeling cerebral perfusion in hypotensive patients during reentry from space. He has contributed to NASA's Exploration Medical Capability, including evaluating imaging modalities for spaceflight, and developed a tool for monitoring astronaut health at NASA's Neutral Buoyancy Lab. He has presented his research at the Aerospace Medical Association Annual Scientific Meeting and is Vice President of Operations and Systems at the Organization for Space Medicine, Engineering, and Design. Before medicine, he worked in tissue engineering and then at Google, building software for global operations. He is also a licensed pilot.",
   },
 ];
 
@@ -127,7 +127,7 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
               <article class="so-card">
                 <div class="so-card-body">
                   <div class="so-person">
-                    <div class="so-avatar" aria-hidden="true">{p.initials}</div>
+                    <img class="so-avatar" src={p.photo} alt={`Portrait of ${p.name}`} width="400" height="400" loading="lazy" />
                     <h3>{p.name}</h3>
                   </div>
                   <p style="margin-top:16px">{p.bio}</p>
