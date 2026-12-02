@@ -73,3 +73,12 @@ Email: info@sonopsus.com (mailto: link)
 
 - © 2026 SONOps
 - SONOps courses are educational and do not confer board certification, credentialing or clinical privileges.
+
+## Taglines (added)
+
+- "land // sea // summit // space"
+- "Imaging Anywhere"
+
+Proposed placement (pending confirmation):
+- "land // sea // summit // space": small uppercase label above the hero headline.
+- "Imaging Anywhere": sign-off line in the footer, next to the logo.
