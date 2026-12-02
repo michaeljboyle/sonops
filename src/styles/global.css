@@ -33,6 +33,9 @@
   --env-wilderness: #ABAD98;
   --env-diving: #C7BBAB;
   --env-military: #7C8071;
+  --phase-bg: #C7BBAB;
+  --phase-ink: #2F3229;
+  --phase-label: #4A4E42;
   --cta-bg: #C7BBAB;
   --cta-ink: #2F3229;
   --cta-btn-bg: #2F3229;
@@ -77,7 +80,8 @@ img { max-width: 100%; display: block; }
 /* Header */
 .so-header { position: sticky; top: 0; z-index: 5; background: var(--header-bg); color: var(--header-ink); border-bottom: 1px solid var(--line); }
 .so-header-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 76px; padding-top: 8px; padding-bottom: 8px; }
-.so-logo-link { color: var(--header-ink); text-decoration: none; display: inline-flex; align-items: center; }
+.so-logo-link { color: var(--header-ink); text-decoration: none; display: inline-flex; align-items: center; transition: opacity .2s; }
+.so-logo-link.is-hidden { opacity: 0; visibility: hidden; }
 .so-logo { height: 68px; width: auto; }
 .so-wordmark { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: .02em; }
 .so-wordmark span { color: var(--line); }
@@ -86,7 +90,9 @@ img { max-width: 100%; display: block; }
 /* Hero */
 .so-hero { background: var(--hero-bg); color: var(--hero-ink); }
 .so-hero-in { padding-top: 44px; padding-bottom: 48px; }
-.so-hero-inner { max-width: 640px; }
+.so-hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.so-hero-inner { max-width: 640px; grid-column: 1; grid-row: 1; }
+.so-hero-logo { grid-column: 2; grid-row: 1; width: 100%; max-width: 500px; height: auto; justify-self: end; }
 .so-hero-top { color: var(--hero-label); border-bottom: 1px solid var(--hero-rule); padding-bottom: 12px; }
 .so-hero h1 { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 66px; text-transform: uppercase; margin: 28px 0 18px; }
 .so-hero p { margin: 0 0 26px; font-size: 18px; line-height: 28px; }
@@ -142,11 +148,26 @@ img { max-width: 100%; display: block; }
 .so-footer .so-slash { color: var(--footer-ink); opacity: .6; }
 .so-disclaimer { font-size: 14px; line-height: 21px; color: var(--ink-muted); max-width: 560px; margin-top: 6px !important; }
 
+/* Chevron segments (PhaseBar from the design system) */
+.so-phases { display: flex; list-style: none; margin: 0; padding: 0; }
+.so-phase { flex: 1; background: var(--phase-bg); color: var(--phase-ink); padding: 16px 26px 18px 36px; margin-right: -12px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.so-phase:first-child { padding-left: 20px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.so-phase:last-child { margin-right: 0; }
+.so-phase .so-label { color: var(--phase-label); }
+.so-phase b { display: block; font-family: var(--font-sans); font-weight: 600; font-size: 15px; line-height: 21px; margin-top: 6px; }
+
 /* Tablet */
 @media (max-width: 960px) {
   .so-cards-3 { grid-template-columns: 1fr 1fr; }
   .so-strip ul { grid-template-columns: 1fr 1fr; }
   .so-strip li { border-right: 0; border-bottom: 1px solid var(--strip-divider); }
+  .so-phases { flex-direction: column; }
+  .so-phase, .so-phase:first-child { margin: 0 0 -8px; padding: 26px 20px 26px; clip-path: polygon(0 0, 50% 14px, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
+  .so-phase:first-child { padding-top: 14px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
+  .so-phase:last-child { margin-bottom: 0; }
+  .so-hero-in { grid-template-columns: 1fr; gap: 20px; }
+  .so-hero-logo { grid-column: 1; grid-row: 1; justify-self: start; max-width: 340px; }
+  .so-hero-inner { grid-row: 2; }
 }
 /* Phone */
 @media (max-width: 640px) {
@@ -155,7 +176,8 @@ img { max-width: 100%; display: block; }
   .so-logo { height: 44px; }
   .so-wordmark { font-size: 28px; }
   .so-header .so-btn { font-size: 16px; padding: 8px 12px; gap: 8px; }
-  .so-hero-in { padding-top: 28px; padding-bottom: 36px; }
+  .so-hero-in { padding-top: 24px; padding-bottom: 36px; }
+  .so-hero-logo { max-width: 260px; justify-self: center; }
   .so-hero h1 { font-size: 48px; line-height: 46px; margin: 22px 0 14px; }
   .so-hero p { font-size: 17px; line-height: 26px; }
   .so-sh h2 { font-size: 30px; line-height: 32px; }

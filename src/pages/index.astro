@@ -56,7 +56,7 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
 
     <header class="so-header">
       <div class="so-wrap so-header-in">
-        <a class="so-logo-link" href="#top" aria-label="SONOps home">
+        <a class="so-logo-link" id="header-logo" href="#top" aria-label="SONOps home">
           <img class="so-logo" src="/sonops-logo-pastel.svg" alt="SONOps" width="110" height="60" />
         </a>
         <a class="so-btn" href="#contact">Contact Us <Chevron /></a>
@@ -66,6 +66,7 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
     <main id="main">
       <section class="so-hero" id="top">
         <div class="so-wrap so-hero-in">
+          <img class="so-hero-logo" id="hero-logo" src="/sonops-logo.svg" alt="SONOps" width="1090" height="599" />
           <div class="so-hero-inner">
             <p class="so-hero-top so-label">Land <span class="so-slash">//</span> Sea <span class="so-slash">//</span> Summit <span class="so-slash">//</span> Space</p>
             <h1>Decisive Imaging. Anywhere.</h1>
@@ -109,28 +110,25 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
         </div>
       </section>
 
-      <section class="so-strip" id="why" aria-labelledby="h-why">
-        <div class="so-wrap so-strip-head"><h2 id="h-why" class="so-label">Why SONOps</h2></div>
-        <div class="so-wrap" style="padding:0">
-          <ul>
-            {proof.map((item, i) => <li><b class="so-label">{String(i + 1).padStart(2, '0')}</b>{item}</li>)}
-          </ul>
+      <section class="so-pad" id="why" aria-labelledby="h-why" style="padding-top:0">
+        <div class="so-wrap">
+          <div class="so-sh"><h2 id="h-why"><span class="so-num">03 //</span>Why SONOps</h2></div>
+          <ol class="so-phases">
+            {proof.map((item, i) => <li class="so-phase"><span class="so-label">{String(i + 1).padStart(2, '0')}</span><b>{item}</b></li>)}
+          </ol>
         </div>
       </section>
 
       <section class="so-pad" id="team" aria-labelledby="h-team">
         <div class="so-wrap">
-          <div class="so-sh"><h2 id="h-team"><span class="so-num">03 //</span>Meet the team</h2></div>
+          <div class="so-sh"><h2 id="h-team"><span class="so-num">04 //</span>Meet the team</h2></div>
           <div class="so-cards so-cards-3">
             {team.map((p) => (
               <article class="so-card">
                 <div class="so-card-body">
                   <div class="so-person">
                     <div class="so-avatar" aria-hidden="true">{p.initials}</div>
-                    <div>
-                      <h3>{p.name}</h3>
-                      <span class="so-label" style="color:var(--card-label)">Co-founder</span>
-                    </div>
+                    <h3>{p.name}</h3>
                   </div>
                   <p style="margin-top:16px">{p.bio}</p>
                 </div>
@@ -160,5 +158,15 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
         <p class="so-label">© 2026 SONOps</p>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var hero = document.getElementById('hero-logo');
+        var head = document.getElementById('header-logo');
+        if (!hero || !head || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(function (e) {
+          head.classList.toggle('is-hidden', e[0].isIntersecting);
+        }, { rootMargin: '-76px 0px 0px 0px' }).observe(hero);
+      })();
+    </script>
   </body>
 </html>
