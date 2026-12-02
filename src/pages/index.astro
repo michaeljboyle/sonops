@@ -1,14 +1,164 @@
 ---
+import '../styles/global.css';
+import Chevron from '../components/Chevron.astro';
+
+const title = 'SONOps | Decisive Imaging. Anywhere.';
+const description = 'Hands-on point-of-care ultrasound training for clinicians and teams working in space, wilderness, maritime, military and remote environments.';
+
+const proof = [
+  'Physician faculty from Harvard Medical School and UC Irvine',
+  'Five years of NASA experience',
+  'More than a decade of teaching ultrasound to physicians and trainees',
+  'Published research on ultrasound for spaceflight and low-resource settings',
+  'Experience teaching in the field, from Lesotho to the Navajo Nation',
+];
+
+const team = [
+  {
+    name: 'Chanel Fischetti, MD',
+    initials: 'CF',
+    bio: 'Emergency physician and Assistant Professor at Harvard Medical School, and faculty in Space, Ecological, Arctic and Resource-Limited Medicine (SPEAR MED) at Massachusetts General Hospital. She is board certified in emergency medicine and point-of-care ultrasound. As a Fulbright Specialist, she trained clinicians in remote Lesotho, and she is the lead author of the SPOCUS spaceflight ultrasound curriculum.',
+  },
+  {
+    name: 'Ariana Nelson, MD',
+    initials: 'AN',
+    bio: "Professor of Anesthesiology and Perioperative Medicine at UC Irvine, board certified in anesthesiology and pain medicine. She has 11 years of experience teaching ultrasound in academic centers and remote environments. She spent five years at NASA and now contracts with commercial spaceflight companies. She also has a master's in health professions education from Johns Hopkins and multiple UCI teaching awards, including Lecturer of the Year in 2025 and 2026.",
+  },
+  {
+    name: 'Michael Boyle, MD',
+    initials: 'MB',
+    bio: 'Emergency physician who provides medical support for commercial spaceflight operations. His research covers imaging for medical conditions during spaceflight.',
+  },
+];
+
+const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and Operational', 'Tribal and Remote Community Medicine'];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SonOps</title>
-    <meta name="description" content="SonOps — coming soon." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2F3229" />
+    <link rel="icon" href="/sonops-logo-pastel.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://sonopsus.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sonopsus.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
   </head>
-  <body style="font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0;">
-    <main><h1>SonOps</h1><p>Coming soon.</p></main>
+  <body>
+    <a class="so-skip" href="#main">Skip to content</a>
+
+    <header class="so-header">
+      <div class="so-wrap so-header-in">
+        <a class="so-logo-link" href="#top" aria-label="SONOps home">
+          <img class="so-logo" src="/sonops-logo-pastel.svg" alt="SONOps" width="110" height="60" />
+        </a>
+        <a class="so-btn" href="#contact">Contact Us <Chevron /></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="so-hero" id="top">
+        <div class="so-wrap so-hero-in">
+          <div class="so-hero-inner">
+            <p class="so-hero-top so-label">Land <span class="so-slash">//</span> Sea <span class="so-slash">//</span> Summit <span class="so-slash">//</span> Space</p>
+            <h1>Decisive Imaging. Anywhere.</h1>
+            <p>{description}</p>
+            <a class="so-btn so-btn-primary" href="#contact">Train With Us <Chevron /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="so-pad" id="what-we-do" aria-labelledby="h-what">
+        <div class="so-wrap">
+          <div class="so-sh"><h2 id="h-what"><span class="so-num">01 //</span>What we do</h2></div>
+          <p class="so-lede">SONOps teaches diagnostic and therapeutic ultrasound to clinicians and teams who work far from a hospital. When imaging, specialists and evacuation aren't available, ultrasound can still answer the question in front of you. Every course is designed by physicians who have worked in these environments, and each one is fitted to your team, your setting and your skill level, from paramedic to attending physician.</p>
+        </div>
+      </section>
+
+      <section class="so-pad" id="programs" aria-labelledby="h-programs" style="padding-top:0">
+        <div class="so-wrap">
+          <div class="so-sh"><h2 id="h-programs"><span class="so-num">02 //</span>Programs</h2></div>
+          <div class="so-cards so-cards-2">
+            <article class="so-card" data-env="space">
+              <div class="so-card-head so-label">Spaceflight Point-of-Care Ultrasound</div>
+              <div class="so-card-body">
+                <h3>SPOCUS</h3>
+                <p>Ultrasound training for astronauts, flight surgeons, crew medical officers and space medicine professionals. It covers getting and interpreting usable images in microgravity and other off-Earth environments.</p>
+              </div>
+            </article>
+            <article class="so-card" data-env="wilderness">
+              <div class="so-card-head so-label">Austere Environment Ultrasound</div>
+              <div class="so-card-body">
+                <h3>TERMINUS</h3>
+                <p>Practical ultrasound for remote, resource-limited and operational settings.</p>
+                <p class="so-label" style="color:var(--card-label);margin-bottom:8px">Specialty tracks</p>
+                <ul class="so-tags so-label">
+                  {tracks.map((t) => <li class="so-tag">{t}</li>)}
+                </ul>
+              </div>
+            </article>
+          </div>
+          <p class="so-note-line">Courses for individuals and on-site training for organizations. No prior ultrasound experience is needed for the foundational courses.</p>
+        </div>
+      </section>
+
+      <section class="so-strip" id="why" aria-labelledby="h-why">
+        <div class="so-wrap so-strip-head"><h2 id="h-why" class="so-label">Why SONOps</h2></div>
+        <div class="so-wrap" style="padding:0">
+          <ul>
+            {proof.map((item, i) => <li><b class="so-label">{String(i + 1).padStart(2, '0')}</b>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="so-pad" id="team" aria-labelledby="h-team">
+        <div class="so-wrap">
+          <div class="so-sh"><h2 id="h-team"><span class="so-num">03 //</span>Meet the team</h2></div>
+          <div class="so-cards so-cards-3">
+            {team.map((p) => (
+              <article class="so-card">
+                <div class="so-card-body">
+                  <div class="so-person">
+                    <div class="so-avatar" aria-hidden="true">{p.initials}</div>
+                    <div>
+                      <h3>{p.name}</h3>
+                      <span class="so-label" style="color:var(--card-label)">Co-founder</span>
+                    </div>
+                  </div>
+                  <p style="margin-top:16px">{p.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="so-cta" id="contact" aria-labelledby="h-contact">
+        <div class="so-wrap so-cta-in">
+          <div>
+            <h2 id="h-contact">Bring SONOps to your team.</h2>
+            <p>Interested in a course, on-site training or a custom curriculum? Email us and we'll be in touch.</p>
+          </div>
+          <a class="so-btn" href="mailto:info@sonopsus.com">info@sonopsus.com <Chevron /></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="so-footer">
+      <div class="so-wrap so-footer-in">
+        <div>
+          <p class="so-label">SONOps <span class="so-slash">//</span> Imaging Anywhere</p>
+          <p class="so-disclaimer">SONOps courses are educational and do not confer board certification, credentialing or clinical privileges.</p>
+        </div>
+        <p class="so-label">© 2026 SONOps</p>
+      </div>
+    </footer>
   </body>
 </html>
