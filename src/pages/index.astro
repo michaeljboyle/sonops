@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 import Chevron from '../components/Chevron.astro';
 
 const title = 'SONOps | Decisive Imaging. Anywhere.';
@@ -33,25 +33,7 @@ const team = [
 
 const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and Operational', 'Tribal and Remote Community Medicine'];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#2F3229" />
-    <link rel="icon" href="/sonops-logo-pastel.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://sonopsus.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sonopsus.com/" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
+<Base title={title} description={description}>
     <a class="so-skip" href="#main">Skip to content</a>
 
     <header class="so-header">
@@ -144,7 +126,7 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
             <h2 id="h-contact">Bring SONOps to your team.</h2>
             <p>Interested in a course, on-site training or a custom curriculum? Email us and we'll be in touch.</p>
           </div>
-          <a class="so-btn" href="mailto:info@sonopsus.com">info@sonopsus.com <Chevron /></a>
+          <a class="so-btn" href="/email/">info@sonopsus.com <Chevron /></a>
         </div>
       </section>
     </main>
@@ -168,8 +150,4 @@ const tracks = ['Hyperbaric and Diving', 'Arctic and Antarctic', 'Military and O
         }, { rootMargin: '-76px 0px 0px 0px' }).observe(hero);
       })();
     </script>
-    <!-- Cloudflare Web Analytics -->
-    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "77f863d8f97645958654e066e477b2e9"}'></script>
-    <!-- End Cloudflare Web Analytics -->
-  </body>
-</html>
+</Base>

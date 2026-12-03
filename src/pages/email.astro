@@ -1,0 +1,44 @@
+---
+// Tracked hop for the email button: Cloudflare Web Analytics counts this page view
+// as an email click, then the script below opens the visitor's email app.
+import Base from '../layouts/Base.astro';
+import Chevron from '../components/Chevron.astro';
+const email = 'info@sonopsus.com';
+---
+<Base title="Email SONOps" description="Email SONOps at info@sonopsus.com." path="/email/" noindex>
+  <header class="so-header">
+    <div class="so-wrap so-header-in">
+      <a class="so-logo-link" href="/" aria-label="SONOps home">
+        <img class="so-logo" src="/sonops-logo-pastel.svg" alt="SONOps" width="110" height="60" />
+      </a>
+    </div>
+  </header>
+  <main class="so-cta so-email">
+    <div class="so-wrap so-email-in">
+      <h1>Opening your email app</h1>
+      <p>If nothing opens, email us at <a href={`mailto:${email}`}>{email}</a>.</p>
+      <div class="so-btns">
+        <button class="so-btn" type="button" id="copy-email" data-email={email}>Copy address</button>
+        <a class="so-btn so-btn-ghost" href="/">Back to SONOps <Chevron /></a>
+      </div>
+      <p class="so-email-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <script is:inline>
+    (function () {
+      var email = 'info@sonopsus.com';
+      window.addEventListener('load', function () {
+        setTimeout(function () { window.location.href = 'mailto:' + email; }, 400);
+      });
+      var btn = document.getElementById('copy-email');
+      var status = document.getElementById('copy-status');
+      btn.addEventListener('click', function () {
+        if (!navigator.clipboard) { status.textContent = email; return; }
+        navigator.clipboard.writeText(email).then(
+          function () { status.textContent = 'Copied ' + email; },
+          function () { status.textContent = email; }
+        );
+      });
+    })();
+  </script>
+</Base>

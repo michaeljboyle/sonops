@@ -189,3 +189,15 @@ section[id] { scroll-margin-top: 88px; }
 }
 .so-strip-head { padding-top: 16px; padding-bottom: 4px; }
 .so-strip-head h2 { margin: 0; color: var(--strip-num); }
+
+/* Email hop page */
+body:has(.so-email) { background: var(--cta-bg); }
+.so-email-in { padding-top: 56px; padding-bottom: 56px; }
+.so-email h1 { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 48px; text-transform: uppercase; margin: 0 0 14px; }
+.so-email p { margin: 0 0 24px; font-size: 18px; line-height: 28px; }
+.so-email a:not(.so-btn) { color: var(--cta-ink); font-weight: 600; }
+.so-btns { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.so-email .so-btn { background: var(--cta-btn-bg); color: var(--cta-btn-ink); }
+.so-email .so-btn-ghost { background: none; border-color: var(--cta-ink); color: var(--cta-ink); }
+.so-email-status { margin-top: 14px !important; min-height: 28px; }
+@media (max-width: 640px) { .so-email h1 { font-size: 36px; line-height: 38px; } .so-email .so-btn { width: 100%; justify-content: center; } }
